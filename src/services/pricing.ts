@@ -14,11 +14,9 @@ async function fetchPricingCheck(): Promise<void> {
 
   const randomNumber: number = response.data[0];
 
-  // simulate latency based on random number
   await new Promise((res) => setTimeout(res, randomNumber * 10));
 
   if (randomNumber < FAILURE_THRESHOLD) {
-    // simulate a 429/5xx failure
     const error = new Error("Pricing service failed") as any;
     error.status = randomNumber < 20 ? 503 : 429;
     throw error;
@@ -32,7 +30,6 @@ export async function computeFinalPrice(baseCost: number): Promise<number> {
       try {
         await fetchPricingCheck();
       } catch (err: any) {
-        // only retry on 429 or 5xx, abort on other errors
         if (err.status && err.status < 429) {
           throw new AbortError(err.message);
         }
@@ -40,10 +37,10 @@ export async function computeFinalPrice(baseCost: number): Promise<number> {
       }
     },
     {
-      retries: 4, // 4 retries = 5 attempts total
+      retries: 4, 
       minTimeout: 200,
       maxTimeout: 2000,
-      randomize: true, // adds jitter automatically
+      randomize: true, 
       onFailedAttempt: (error) => {
         console.log(
           `Attempt ${error.attemptNumber} failed. ${error.retriesLeft} retries left.`

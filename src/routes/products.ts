@@ -10,7 +10,6 @@ import { computeFinalPrice } from "../services/pricing";
 const router = Router();
 const prisma = new PrismaClient();
 
-// POST /products
 router.post("/", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const parsed = createProductSchema.safeParse(req.body);
@@ -46,7 +45,6 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
   }
 });
 
-// GET /products/:id
 router.get("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const product = await prisma.product.findUnique({
@@ -73,7 +71,6 @@ router.get("/:id", async (req: Request, res: Response, next: NextFunction) => {
   }
 });
 
-// GET /products
 router.get("/", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const parsed = listProductsSchema.safeParse(req.query);
@@ -114,7 +111,6 @@ router.get("/", async (req: Request, res: Response, next: NextFunction) => {
   }
 });
 
-// PATCH /products/:id
 router.patch("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const parsed = updateProductSchema.safeParse(req.body);
@@ -162,7 +158,6 @@ router.patch("/:id", async (req: Request, res: Response, next: NextFunction) => 
   }
 });
 
-// DELETE /products/:id
 router.delete("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const product = await prisma.product.findUnique({
